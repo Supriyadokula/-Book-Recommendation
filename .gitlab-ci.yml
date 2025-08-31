@@ -1,0 +1,32 @@
+
+stages:
+  - test
+  - security
+test:
+  stage: test
+  image: python:3.10
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - pytest  
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+
+sast:
+  stage: security
+  include:
+    - template: Security/SAST.gitlab-ci.yml
+
+secret_detection:
+  stage: security
+  include:
+    - template: Security/Secret-Detection.gitlab-ci.yml
+
+# Optional: Dependency Scanning
+dependency_scanning:
+  stage: security
+  include:
+    - template: Security/Dependency-Scanning.gitlab-ci.yml
