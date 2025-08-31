@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-summarizer-app"
+version = "0.1.0"
+authors = [
+    { name = "Supriya Dokula", email = "your.email@example.com" }
+]
+description = "A Streamlit app for summarizing text from books using the Hugging Face transformers library."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "streamlit>=1.35.0",
+    "transformers",
+    "torch"
+]
+license = { file = "LICENSE" }
+
+[tool.setuptools.packages]
+find = {}
+
+[tool.setuptools]
+# This section is optional if you already specify license above
+# license = { file = "LICENSE" }
